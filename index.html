@@ -33,7 +33,7 @@ html
       --font-display: 'Orbitron', sans-serif;
       --font-body: 'Rajdhani', sans-serif;
       --font-alt: 'Exo 2', sans-serif;
-      --nav-h: 68px;
+      --nav-h: 74px;
       --radius: 10px;
       --t: 0.3s cubic-bezier(0.4,0,0.2,1);
     }
@@ -201,26 +201,31 @@ html
     }
     .nav-container {
       max-width: 1300px; margin: 0 auto;
-      padding: 0 24px; height: 100%;
+      padding: 0 32px; height: 100%;
       display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
     }
     .nav-logo {
-      display: flex; align-items: center; gap: 10px;
+      display: flex; align-items: center; gap: 12px;
       font-family: var(--font-display);
-      font-size: 1.1rem; font-weight: 900;
+      font-size: 1.15rem; font-weight: 900;
       color: var(--white); letter-spacing: 2px;
+      flex-shrink: 0;
+      min-width: 180px;
     }
     .logo-icon {
-      width: 36px; height: 36px;
+      width: 42px; height: 42px;
       background: linear-gradient(135deg, var(--red), var(--red-dark));
-      border-radius: 8px;
+      border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       box-shadow: 0 0 18px var(--red-glow);
+      flex-shrink: 0;
     }
     .logo-accent { color: var(--red); }
     .nav-links {
       display: flex; align-items: center; gap: 2px;
+      flex: 1; justify-content: center;
     }
     .nav-links a {
       font-family: var(--font-alt);
@@ -230,6 +235,7 @@ html
       border-radius: 6px;
       color: var(--text-dim);
       transition: var(--t);
+      white-space: nowrap;
     }
     .nav-links a:hover,
     .nav-links a.active { color: var(--white); background: rgba(255,255,255,0.06); }
@@ -240,10 +246,35 @@ html
       border-radius: 6px;
       box-shadow: 0 0 18px var(--red-glow);
       margin-left: 10px;
+      flex-shrink: 0;
     }
     .nav-links .nav-cta:hover {
       box-shadow: 0 0 30px var(--red);
       background: var(--red-dark);
+    }
+    /* 75% OFF badge in nav */
+    .nav-discount-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #ff6a00, #ff1a1a);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.58rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      box-shadow: 0 0 14px rgba(255, 106, 0, 0.7), 0 0 28px rgba(255,26,26,0.4);
+      animation: badge-pulse 2s infinite;
+      flex-shrink: 0;
+      white-space: nowrap;
+      cursor: default;
+    }
+    .nav-discount-badge i { font-size: 0.6rem; }
+    @keyframes badge-pulse {
+      0%,100% { box-shadow: 0 0 14px rgba(255,106,0,0.7), 0 0 28px rgba(255,26,26,0.4); }
+      50% { box-shadow: 0 0 26px rgba(255,106,0,1), 0 0 50px rgba(255,26,26,0.7); transform: scale(1.04); }
     }
     .hamburger {
       display: none;
@@ -1099,43 +1130,60 @@ html
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .booking-wrapper { grid-template-columns: 1fr; }
       .booking-info { position: static; }
+      .nav-links a { padding: 8px 9px; font-size: 0.78rem; }
+      .nav-links .nav-cta { padding: 8px 14px; }
     }
     @media (max-width: 768px) {
       .hamburger { display: flex; }
+      .nav-discount-badge { font-size: 0.62rem; padding: 5px 12px; }
       .nav-links {
         position: fixed;
         top: var(--nav-h); left: 0; right: 0;
+        bottom: 0;
         background: rgba(6,6,8,0.99);
         flex-direction: column; align-items: stretch;
-        padding: 20px 16px 28px;
-        gap: 4px;
-        border-bottom: 1px solid var(--card-border);
-        transform: translateY(-110%);
-        transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+        padding: 24px 20px 40px;
+        gap: 6px;
+        border-top: 1px solid rgba(255,26,26,0.15);
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
         z-index: 999;
-        /* Force visibility */
-        visibility: visible;
+        overflow-y: auto;
+        justify-content: flex-start;
       }
-      .nav-links.open { transform: translateY(0); }
+      .nav-links.open { transform: translateX(0); }
       .nav-links a {
-        padding: 14px 18px;
-        width: 100%; text-align: center;
+        padding: 15px 18px;
+        width: 100%; text-align: left;
         font-size: 1rem;
         color: var(--white) !important;
-        border-radius: 8px;
+        border-radius: 10px;
+        border: 1px solid transparent;
       }
       .nav-links a:hover,
       .nav-links a.active {
         background: rgba(255,26,26,0.1);
+        border-color: rgba(255,26,26,0.25);
         color: var(--white) !important;
       }
       .nav-links .nav-cta {
         background: var(--red) !important;
         color: #fff !important;
-        margin-left: 0; margin-top: 8px;
+        margin-left: 0; margin-top: 12px;
         box-shadow: 0 0 22px var(--red-glow);
+        text-align: center;
+        justify-content: center;
+        padding: 16px 18px;
+        font-size: 1rem;
+      }
+      /* Mobile 75% badge inside menu */
+      .nav-links .nav-discount-badge {
+        margin: 8px 0 4px;
+        align-self: flex-start;
+        font-size: 0.65rem;
+        padding: 7px 14px;
       }
       .booking-form { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
@@ -1162,6 +1210,7 @@ html
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="#home" class="nav-logo">
+        <!-- Logo image placeholder: replace the icon below with <img src="your-logo.png" alt="Oxynate Logo" style="height:42px;width:auto;"> -->
         <span class="logo-icon"><i class="fas fa-microchip"></i></span>
         <span class="logo-text">OXYNATE<span class="logo-accent"> PC</span></span>
       </a>
@@ -1173,6 +1222,7 @@ html
         <li><a href="#why-us">Why Us</a></li>
         <li><a href="#testimonials">Reviews</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li class="nav-discount-badge"><i class="fas fa-bolt"></i> 75% OFF</li>
         <li><a href="#booking" class="nav-cta">Book Now</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu">
@@ -1658,7 +1708,7 @@ html
       sections.forEach(sec => {
         if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
       });
-      document.querySelectorAll('.nav-links a').forEach(a => {
+      document.querySelectorAll('.nav-links a:not(.nav-cta)').forEach(a => {
         a.classList.toggle('active', a.getAttribute('href') === '#' + current);
       });
     });
